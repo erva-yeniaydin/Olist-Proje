@@ -1,0 +1,13 @@
+{
+  "model": "Lojistik regresyon",
+  "C": 0.01,
+  "threshold": 0.6843,
+  "baseline_pos_rate": 0.128,
+  "pr_auc": 0.4235,
+  "roc_auc": 0.7543,
+  "f1": 0.4649,
+  "precision": 0.5055,
+  "recall": 0.4303,
+  "precision_at_recall_0.50": 0.4132,
+  "basari_pr_auc_2x": true
+}

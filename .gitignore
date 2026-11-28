@@ -179,3 +179,7 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Olist dataset (not committed; CC BY-NC-SA, large files)
+data/
+dataset.zip
+
