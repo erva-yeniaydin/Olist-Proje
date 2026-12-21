@@ -1,0 +1,722 @@
+{
+  "model": "Karar ağacı + ANOVA F testi",
+  "method": "Filter Method",
+  "selector": "SelectKBest",
+  "score_func": "f_classif",
+  "selected_k": 50,
+  "dataset": "orders_clean.csv",
+  "target": "low_review",
+  "n_original_features": 27,
+  "n_encoded_features": 135,
+  "n_selected_features": 50,
+  "n_represented_original_features": 23,
+  "selected_features": [
+    {
+      "rank": 1,
+      "feature": "num__is_late",
+      "source_feature": "is_late",
+      "f_score": 11574.443693076475,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 2,
+      "feature": "num__delivery_days",
+      "source_feature": "delivery_days",
+      "f_score": 8288.82537018647,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 3,
+      "feature": "num__delay_days",
+      "source_feature": "delay_days",
+      "f_score": 5384.197185291349,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 4,
+      "feature": "num__carrier_days",
+      "source_feature": "carrier_days",
+      "f_score": 1722.3096307313838,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 5,
+      "feature": "num__n_items",
+      "source_feature": "n_items",
+      "f_score": 1205.022081898019,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 6,
+      "feature": "num__multi_seller",
+      "source_feature": "multi_seller",
+      "f_score": 1151.6234245361143,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 7,
+      "feature": "num__n_sellers",
+      "source_feature": "n_sellers",
+      "f_score": 1140.876715381708,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 8,
+      "feature": "num__n_products",
+      "source_feature": "n_products",
+      "f_score": 931.775379882895,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 9,
+      "feature": "num__total_freight",
+      "source_feature": "total_freight",
+      "f_score": 523.7332775911104,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 10,
+      "feature": "cat__customer_state_RJ",
+      "source_feature": "customer_state",
+      "f_score": 296.0587648882904,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 11,
+      "feature": "cat__customer_state_SP",
+      "source_feature": "customer_state",
+      "f_score": 223.34065150217103,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 12,
+      "feature": "cat__purchase_month_3",
+      "source_feature": "purchase_month",
+      "f_score": 209.8745048834789,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 13,
+      "feature": "num__same_state",
+      "source_feature": "same_state",
+      "f_score": 209.0127874484373,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 14,
+      "feature": "cat__purchase_month_2",
+      "source_feature": "purchase_month",
+      "f_score": 170.26163370118056,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 15,
+      "feature": "num__distance_km",
+      "source_feature": "distance_km",
+      "f_score": 164.71850904497757,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 16,
+      "feature": "num__payment_total",
+      "source_feature": "payment_total",
+      "f_score": 163.14314037013884,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 17,
+      "feature": "num__estimated_days",
+      "source_feature": "estimated_days",
+      "f_score": 130.208218599047,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 18,
+      "feature": "num__total_price",
+      "source_feature": "total_price",
+      "f_score": 121.14533935849566,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 19,
+      "feature": "cat__purchase_month_8",
+      "source_feature": "purchase_month",
+      "f_score": 96.65145697873143,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 20,
+      "feature": "cat__product_category_bed_bath_table",
+      "source_feature": "product_category",
+      "f_score": 86.62673771474643,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 21,
+      "feature": "num__max_installments",
+      "source_feature": "max_installments",
+      "f_score": 84.82621915872062,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 22,
+      "feature": "cat__purchase_month_11",
+      "source_feature": "purchase_month",
+      "f_score": 82.23423201676658,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 23,
+      "feature": "cat__purchase_month_7",
+      "source_feature": "purchase_month",
+      "f_score": 71.13960867406034,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 24,
+      "feature": "cat__product_category_office_furniture",
+      "source_feature": "product_category",
+      "f_score": 58.25676828927206,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 25,
+      "feature": "cat__customer_state_BA",
+      "source_feature": "customer_state",
+      "f_score": 49.72118008148417,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 26,
+      "feature": "num__product_weight_g",
+      "source_feature": "product_weight_g",
+      "f_score": 45.30523363006623,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 27,
+      "feature": "cat__seller_state_SP",
+      "source_feature": "seller_state",
+      "f_score": 44.45415864673107,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 28,
+      "feature": "cat__purchase_month_5",
+      "source_feature": "purchase_month",
+      "f_score": 43.90761875413217,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 29,
+      "feature": "cat__purchase_month_6",
+      "source_feature": "purchase_month",
+      "f_score": 42.53620805656988,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 30,
+      "feature": "cat__seller_state_MG",
+      "source_feature": "seller_state",
+      "f_score": 34.57639853612382,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 31,
+      "feature": "num__product_volume_cm3",
+      "source_feature": "product_volume_cm3",
+      "f_score": 34.541510972816596,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 32,
+      "feature": "cat__customer_state_AL",
+      "source_feature": "customer_state",
+      "f_score": 25.247479434724323,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 33,
+      "feature": "cat__seller_state_RS",
+      "source_feature": "seller_state",
+      "f_score": 25.036526312935603,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 34,
+      "feature": "num__product_photos_qty",
+      "source_feature": "product_photos_qty",
+      "f_score": 24.36795141201991,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 35,
+      "feature": "cat__customer_state_MA",
+      "source_feature": "customer_state",
+      "f_score": 23.410621028285963,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 36,
+      "feature": "cat__purchase_month_9",
+      "source_feature": "purchase_month",
+      "f_score": 22.311009359103757,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 37,
+      "feature": "cat__customer_state_CE",
+      "source_feature": "customer_state",
+      "f_score": 22.033781392559913,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 38,
+      "feature": "cat__product_category_audio",
+      "source_feature": "product_category",
+      "f_score": 19.572952451513384,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 39,
+      "feature": "cat__product_category_luggage_accessories",
+      "source_feature": "product_category",
+      "f_score": 19.495609387683924,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 40,
+      "feature": "cat__customer_state_PA",
+      "source_feature": "customer_state",
+      "f_score": 19.17298150469867,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 41,
+      "feature": "cat__purchase_month_12",
+      "source_feature": "purchase_month",
+      "f_score": 17.31128393151164,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 42,
+      "feature": "cat__product_category_health_beauty",
+      "source_feature": "product_category",
+      "f_score": 16.29177814716783,
+      "selected": true,
+      "selected_folds": 4
+    },
+    {
+      "rank": 43,
+      "feature": "cat__product_category_stationery",
+      "source_feature": "product_category",
+      "f_score": 15.878798201085376,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 44,
+      "feature": "num__freight_ratio",
+      "source_feature": "freight_ratio",
+      "f_score": 15.396426246622987,
+      "selected": true,
+      "selected_folds": 5
+    },
+    {
+      "rank": 45,
+      "feature": "cat__product_category_furniture_decor",
+      "source_feature": "product_category",
+      "f_score": 14.944638755923549,
+      "selected": true,
+      "selected_folds": 4
+    },
+    {
+      "rank": 46,
+      "feature": "cat__product_category_food_drink",
+      "source_feature": "product_category",
+      "f_score": 13.793492507331537,
+      "selected": true,
+      "selected_folds": 4
+    },
+    {
+      "rank": 47,
+      "feature": "cat__product_category_books_general_interest",
+      "source_feature": "product_category",
+      "f_score": 13.320632178204349,
+      "selected": true,
+      "selected_folds": 3
+    },
+    {
+      "rank": 48,
+      "feature": "cat__product_category_computers_accessories",
+      "source_feature": "product_category",
+      "f_score": 12.85784182983723,
+      "selected": true,
+      "selected_folds": 3
+    },
+    {
+      "rank": 49,
+      "feature": "cat__product_category_sports_leisure",
+      "source_feature": "product_category",
+      "f_score": 12.718988448019475,
+      "selected": true,
+      "selected_folds": 4
+    },
+    {
+      "rank": 50,
+      "feature": "cat__customer_state_PR",
+      "source_feature": "customer_state",
+      "f_score": 10.352856201912997,
+      "selected": true,
+      "selected_folds": 2
+    }
+  ],
+  "full_train_checks": {
+    "encoded": 135,
+    "constant": 0,
+    "invalid_f": 0,
+    "eligible": 135
+  },
+  "tree_params": {
+    "criterion": "gini",
+    "max_depth": 8,
+    "min_samples_split": 400,
+    "min_samples_leaf": 30,
+    "random_state": 42,
+    "class_weight": "balanced"
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "n_train": 76659,
+  "n_test": 19165,
+  "cv_folds": 5,
+  "cv_shuffle": true,
+  "pr_auc_metric": "average_precision",
+  "cv_pr_auc": 0.45412133813332656,
+  "cv_delta_vs_base": 0.00040733759675726233,
+  "cv_results": [
+    {
+      "k": "base",
+      "fold_1_pr_auc": 0.454757733707707,
+      "fold_2_pr_auc": 0.4636746123465322,
+      "fold_3_pr_auc": 0.4422218332483186,
+      "fold_4_pr_auc": 0.44916362291977985,
+      "fold_5_pr_auc": 0.4587522004605088,
+      "mean_cv_pr_auc": 0.4537140005365693,
+      "std_cv_pr_auc": 0.007462740387704868,
+      "delta_vs_base": 0.0,
+      "chosen": false
+    },
+    {
+      "k": 10,
+      "fold_1_pr_auc": 0.4489151616675479,
+      "fold_2_pr_auc": 0.46396862531848165,
+      "fold_3_pr_auc": 0.4473915361896462,
+      "fold_4_pr_auc": 0.44327952594763126,
+      "fold_5_pr_auc": 0.45680689429999416,
+      "mean_cv_pr_auc": 0.45207234868466023,
+      "std_cv_pr_auc": 0.0073909253424912745,
+      "delta_vs_base": -0.001641651851909065,
+      "chosen": false
+    },
+    {
+      "k": 20,
+      "fold_1_pr_auc": 0.45076987154931064,
+      "fold_2_pr_auc": 0.4594065992650711,
+      "fold_3_pr_auc": 0.4459591822166549,
+      "fold_4_pr_auc": 0.4448657274857249,
+      "fold_5_pr_auc": 0.45306953060885397,
+      "mean_cv_pr_auc": 0.4508141822251231,
+      "std_cv_pr_auc": 0.005251158524083464,
+      "delta_vs_base": -0.0028998183114462006,
+      "chosen": false
+    },
+    {
+      "k": 30,
+      "fold_1_pr_auc": 0.45174537535067155,
+      "fold_2_pr_auc": 0.46276012464159005,
+      "fold_3_pr_auc": 0.4452086120864586,
+      "fold_4_pr_auc": 0.44430151828753883,
+      "fold_5_pr_auc": 0.45923896694542343,
+      "mean_cv_pr_auc": 0.45265091946233643,
+      "std_cv_pr_auc": 0.007369109148175035,
+      "delta_vs_base": -0.0010630810742328634,
+      "chosen": false
+    },
+    {
+      "k": 50,
+      "fold_1_pr_auc": 0.4560660681879457,
+      "fold_2_pr_auc": 0.4621032429652999,
+      "fold_3_pr_auc": 0.4434355181443486,
+      "fold_4_pr_auc": 0.4495992782090402,
+      "fold_5_pr_auc": 0.45940258315999827,
+      "mean_cv_pr_auc": 0.45412133813332656,
+      "std_cv_pr_auc": 0.00678262638746143,
+      "delta_vs_base": 0.00040733759675726233,
+      "chosen": true
+    },
+    {
+      "k": 75,
+      "fold_1_pr_auc": 0.4545345185235271,
+      "fold_2_pr_auc": 0.46429173637674154,
+      "fold_3_pr_auc": 0.44209140982887035,
+      "fold_4_pr_auc": 0.44924061515093566,
+      "fold_5_pr_auc": 0.4592417849912269,
+      "mean_cv_pr_auc": 0.4538800129742603,
+      "std_cv_pr_auc": 0.007721089782774061,
+      "delta_vs_base": 0.00016601243769098772,
+      "chosen": false
+    },
+    {
+      "k": "all",
+      "fold_1_pr_auc": 0.454757733707707,
+      "fold_2_pr_auc": 0.4636746123465322,
+      "fold_3_pr_auc": 0.4422218332483186,
+      "fold_4_pr_auc": 0.44916362291977985,
+      "fold_5_pr_auc": 0.4587522004605088,
+      "mean_cv_pr_auc": 0.4537140005365693,
+      "std_cv_pr_auc": 0.007462740387704868,
+      "delta_vs_base": 0.0,
+      "chosen": false
+    }
+  ],
+  "fold_checks": [
+    {
+      "fold": 1,
+      "train": 61327,
+      "validation": 15332,
+      "encoded": 130,
+      "constant": 0,
+      "invalid_f": 0,
+      "eligible": 130
+    },
+    {
+      "fold": 2,
+      "train": 61327,
+      "validation": 15332,
+      "encoded": 130,
+      "constant": 0,
+      "invalid_f": 0,
+      "eligible": 130
+    },
+    {
+      "fold": 3,
+      "train": 61327,
+      "validation": 15332,
+      "encoded": 129,
+      "constant": 0,
+      "invalid_f": 0,
+      "eligible": 129
+    },
+    {
+      "fold": 4,
+      "train": 61327,
+      "validation": 15332,
+      "encoded": 131,
+      "constant": 0,
+      "invalid_f": 0,
+      "eligible": 131
+    },
+    {
+      "fold": 5,
+      "train": 61328,
+      "validation": 15331,
+      "encoded": 130,
+      "constant": 0,
+      "invalid_f": 0,
+      "eligible": 130
+    }
+  ],
+  "threshold": 0.5738382995185781,
+  "threshold_source": "train_oof",
+  "threshold_rule": "max_precision_recall_050",
+  "oof_thresholds": {
+    "base": {
+      "max_precision_recall_050": {
+        "threshold": 0.5803523945884334,
+        "accuracy": 0.8435539206094522,
+        "precision": 0.40933722384326804,
+        "recall": 0.5001018537380322,
+        "f1": 0.45019025351854397,
+        "pr_auc": 0.4596790517982176,
+        "roc_auc": 0.7444034783549065,
+        "confusion_matrix": [
+          [
+            59756,
+            7085
+          ],
+          [
+            4908,
+            4910
+          ]
+        ]
+      },
+      "max_f1": {
+        "threshold": 0.7147374311791951,
+        "accuracy": 0.8815011935976206,
+        "precision": 0.5504953219592735,
+        "recall": 0.4075168058667753,
+        "f1": 0.46833664988879786,
+        "pr_auc": 0.4596790517982176,
+        "roc_auc": 0.7444034783549065,
+        "confusion_matrix": [
+          [
+            63574,
+            3267
+          ],
+          [
+            5817,
+            4001
+          ]
+        ]
+      }
+    },
+    "50": {
+      "max_precision_recall_050": {
+        "threshold": 0.5738382995185781,
+        "accuracy": 0.844258338877366,
+        "precision": 0.4113220168910444,
+        "recall": 0.5010185373803219,
+        "f1": 0.4517610322817652,
+        "pr_auc": 0.4604269197067382,
+        "roc_auc": 0.7449909533625995,
+        "confusion_matrix": [
+          [
+            59801,
+            7040
+          ],
+          [
+            4899,
+            4919
+          ]
+        ]
+      },
+      "max_f1": {
+        "threshold": 0.7201602618054945,
+        "accuracy": 0.8801836705409671,
+        "precision": 0.5425574828559904,
+        "recall": 0.4109798329598696,
+        "f1": 0.46769052448565634,
+        "pr_auc": 0.4604269197067382,
+        "roc_auc": 0.7449909533625995,
+        "confusion_matrix": [
+          [
+            63439,
+            3402
+          ],
+          [
+            5783,
+            4035
+          ]
+        ]
+      }
+    }
+  },
+  "evaluation": "Önceden görülen test kümesinde tekrar değerlendirme",
+  "independent_validation": false,
+  "baseline_pos_rate": 0.12804591703626403,
+  "labels": [
+    0,
+    1
+  ],
+  "accuracy": 0.8375163057657188,
+  "precision": 0.3974518334369173,
+  "recall": 0.5211898940505297,
+  "f1": 0.45098730606488013,
+  "pr_auc": 0.45737750814926786,
+  "roc_auc": 0.7505309836714535,
+  "confusion_matrix": [
+    [
+      14772,
+      1939
+    ],
+    [
+      1175,
+      1279
+    ]
+  ],
+  "test_comparison": {
+    "base": {
+      "threshold": 0.5803523945884334,
+      "accuracy": 0.8368901643621185,
+      "precision": 0.39686924493554326,
+      "recall": 0.5268948655256723,
+      "f1": 0.4527310924369748,
+      "pr_auc": 0.4621074308306005,
+      "roc_auc": 0.753658800597745,
+      "confusion_matrix": [
+        [
+          14746,
+          1965
+        ],
+        [
+          1161,
+          1293
+        ]
+      ]
+    },
+    "50": {
+      "threshold": 0.5738382995185781,
+      "accuracy": 0.8375163057657188,
+      "precision": 0.3974518334369173,
+      "recall": 0.5211898940505297,
+      "f1": 0.45098730606488013,
+      "pr_auc": 0.45737750814926786,
+      "roc_auc": 0.7505309836714535,
+      "confusion_matrix": [
+        [
+          14772,
+          1939
+        ],
+        [
+          1175,
+          1279
+        ]
+      ]
+    }
+  },
+  "basari_pr_auc_2x": true,
+  "basari_recall_050": true,
+  "sklearn_version": "1.10.0"
+}

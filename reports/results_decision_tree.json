@@ -1,0 +1,137 @@
+{
+  "model": "Karar ağacı",
+  "n_features": 27,
+  "dataset": "orders_clean.csv",
+  "random_state": 42,
+  "class_weight": "balanced",
+  "criterion": "gini",
+  "max_depth": 8,
+  "min_samples_leaf": 30,
+  "min_samples_split": 400,
+  "best_params": {
+    "criterion": "gini",
+    "max_depth": 8,
+    "min_samples_leaf": 30,
+    "min_samples_split": 400
+  },
+  "n_train": 76659,
+  "n_test": 19165,
+  "test_size": 0.2,
+  "threshold": 0.5803523945884334,
+  "threshold_rule": "max_precision_recall_050",
+  "threshold_source": "train_oof",
+  "baseline_pos_rate": 0.12804591703626403,
+  "accuracy": 0.8368901643621185,
+  "precision": 0.39686924493554326,
+  "recall": 0.5268948655256723,
+  "f1": 0.4527310924369748,
+  "pr_auc": 0.4621074308306005,
+  "roc_auc": 0.753658800597745,
+  "precision_at_recall_0.50": 0.41731222633883464,
+  "confusion_matrix": [
+    [
+      14746,
+      1965
+    ],
+    [
+      1161,
+      1293
+    ]
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "basari_pr_auc_2x": true,
+  "basari_recall_050": true,
+  "basari_iki_hedef": true,
+  "pr_auc_metric": "average_precision",
+  "cv_folds": 5,
+  "cv_shuffle": true,
+  "cv_candidates_per_version": 24,
+  "cv_pr_auc": 0.4537140005365693,
+  "cv_comparison": {
+    "27": {
+      "mean_pr_auc": 0.4537140005365693,
+      "std_pr_auc": 0.007462740387704868,
+      "fold_pr_auc": [
+        0.454757733707707,
+        0.4636746123465322,
+        0.4422218332483186,
+        0.44916362291977985,
+        0.4587522004605088
+      ],
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "min_samples_leaf": 30,
+        "min_samples_split": 400
+      }
+    },
+    "30": {
+      "mean_pr_auc": 0.45300159684616786,
+      "std_pr_auc": 0.00678528322578696,
+      "fold_pr_auc": [
+        0.4507027421626147,
+        0.4637619271761373,
+        0.444722177388035,
+        0.448406929012159,
+        0.4574142084918931
+      ],
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "min_samples_leaf": 120,
+        "min_samples_split": 400
+      }
+    }
+  },
+  "cv_delta_30_minus_27": -0.0007124036904014641,
+  "oof_pr_auc": 0.4596790517982176,
+  "oof_thresholds": {
+    "max_f1": {
+      "threshold": 0.7147374311791951,
+      "precision": 0.5504953219592735,
+      "recall": 0.4075168058667753,
+      "f1": 0.4683366498887978
+    },
+    "max_precision_recall_050": {
+      "threshold": 0.5803523945884334,
+      "precision": 0.40933722384326804,
+      "recall": 0.5001018537380322,
+      "f1": 0.450190253518544
+    }
+  },
+  "depth": 8,
+  "n_leaves": 74,
+  "feature_importances": {
+    "delay_days": 0.6334647765532886,
+    "n_items": 0.2024539603842059,
+    "delivery_days": 0.06169132335664405,
+    "n_sellers": 0.016865508747477557,
+    "product_category": 0.014383959846353274,
+    "estimated_days": 0.014231390456301516,
+    "carrier_days": 0.011976631064733205,
+    "distance_km": 0.010936124930605993,
+    "product_volume_cm3": 0.009337599994347079,
+    "approval_hours": 0.004960257786360911,
+    "total_freight": 0.004193472922117092,
+    "purchase_month": 0.004104214285433731,
+    "total_price": 0.003773697495551437,
+    "seller_state": 0.0033171758704882764,
+    "product_weight_g": 0.0031036932508662594,
+    "payment_total": 0.0008486927546505677,
+    "freight_ratio": 0.0003575203005744132,
+    "is_late": 0.0,
+    "customer_state": 0.0,
+    "multi_seller": 0.0,
+    "max_installments": 0.0,
+    "n_payment_methods": 0.0,
+    "n_products": 0.0,
+    "product_photos_qty": 0.0,
+    "payment_type": 0.0,
+    "purchase_dayofweek": 0.0,
+    "same_state": 0.0
+  },
+  "sklearn_version": "1.10.0"
+}
