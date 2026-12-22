@@ -30,7 +30,7 @@ kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
 |---|---|
 | Veri hazırlığı | Tabloları sipariş düzeyinde birleştirme; teslim süresi, gecikme, kargo/fiyat oranı ve satıcı–müşteri mesafesi gibi öznitelikleri türetme; eksik değer, kodlama ve ölçekleme adımlarını scikit-learn `Pipeline` içinde yapma |
 | Hedef değişken | `low_review` (1 = 1–2 yıldız, 0 = 3–5 yıldız) |
-| Modeller | Temel model (çoğunluk sınıfı), Lojistik Regresyon, Karar Ağacı, Random Forest |
+| Modeller | Temel model (Dummy), Lojistik Regresyon, Naive Bayes, Karar Ağacı, HistGradientBoosting, Extra Trees, Random Forest |
 | Değerlendirme | %80/%20 tabakalı ayırma, 5 katlı tabakalı çapraz doğrulama, PR-AUC (ana metrik), F1, recall, ROC-AUC |
 | Dengesizlik | `class_weight="balanced"`, gerekirse yalnızca eğitim katlarında SMOTE, çapraz doğrulamayla seçilen karar eşiği |
 
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 
 | Ad Soyad | Sorumluluk |
 |---|---|
-| Erva Yeniaydın | Tabloların birleştirilmesi, veri temizliği, lojistik regresyon |
+| Erva Yeniaydın | Tabloların birleştirilmesi, veri temizliği, lojistik regresyon, RFE ile öznitelik seçimi (Wrapper), Naive Bayes, HistGradientBoosting, Extra Trees |
 | Sudenaz Ebrar Çoban | Keşifsel veri analizi, öznitelik türetme, karar ağacı |
 | Elif Bozdemir | Random Forest, değerlendirme ve eşik seçimi |
 
