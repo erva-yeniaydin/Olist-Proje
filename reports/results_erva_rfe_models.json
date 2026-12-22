@@ -1,0 +1,291 @@
+{
+  "sorumlu": "Erva Yeniaydın",
+  "method": "Wrapper Method (RFE)",
+  "selected_k": 75,
+  "threshold_rule": "max_precision_recall_050",
+  "random_state": 42,
+  "baseline_pos_rate": 0.12804591703626403,
+  "cv_winner": {
+    "model": "HistGradientBoosting",
+    "surum": "tüm sütunlar"
+  },
+  "selected_features": [
+    "bin__is_late",
+    "num__delivery_days",
+    "num__n_items",
+    "cat__seller_state_DF",
+    "cat__customer_state_RJ",
+    "cat__product_category_audio",
+    "cat__product_category_food_drink",
+    "cat__product_category_books_general_interest",
+    "cat__product_category_bilinmiyor",
+    "cat__product_category_bed_bath_table",
+    "cat__customer_state_DF",
+    "cat__product_category_stationery",
+    "cat__product_category_computers_accessories",
+    "num__delay_days",
+    "num__n_sellers",
+    "cat__customer_state_SP",
+    "cat__product_category_luggage_accessories",
+    "cat__customer_state_MG",
+    "cat__customer_state_RN",
+    "cat__seller_state_RS",
+    "cat__product_category_telephony",
+    "skewed__payment_total",
+    "cat__product_category_garden_tools",
+    "cat__product_category_home_confort",
+    "num__estimated_days",
+    "cat__product_category_fashion_bags_accessories",
+    "cat__product_category_home_construction",
+    "cat__product_category_musical_instruments",
+    "cat__seller_state_MG",
+    "cat__product_category_art",
+    "skewed__total_price",
+    "cat__product_category_food",
+    "cat__customer_state_PB",
+    "cat__product_category_home_appliances",
+    "cat__customer_state_TO",
+    "cat__product_category_construction_tools_lights",
+    "cat__product_category_health_beauty",
+    "cat__purchase_month_2",
+    "cat__customer_state_PR",
+    "cat__customer_state_BA",
+    "cat__payment_type_boleto",
+    "cat__payment_type_voucher",
+    "cat__customer_state_RO",
+    "cat__seller_state_SC",
+    "cat__purchase_month_6",
+    "cat__product_category_sports_leisure",
+    "bin__multi_seller",
+    "cat__purchase_month_9",
+    "cat__customer_state_infrequent_sklearn",
+    "cat__product_category_construction_tools_safety",
+    "cat__product_category_baby",
+    "skewed__distance_km",
+    "cat__seller_state_ES",
+    "cat__product_category_consoles_games",
+    "cat__seller_state_PE",
+    "cat__seller_state_SP",
+    "cat__purchase_month_8",
+    "cat__product_category_auto",
+    "cat__purchase_month_5",
+    "num__carrier_days",
+    "cat__product_category_pet_shop",
+    "cat__product_category_fixed_telephony",
+    "cat__product_category_office_furniture",
+    "cat__seller_state_PR",
+    "cat__customer_state_RS",
+    "cat__purchase_dayofweek_1",
+    "cat__seller_state_GO",
+    "skewed__product_volume_cm3",
+    "cat__product_category_fashion_shoes",
+    "cat__product_category_drinks",
+    "cat__purchase_month_3",
+    "cat__customer_state_MS",
+    "cat__product_category_industry_commerce_and_business",
+    "cat__seller_state_BA",
+    "cat__product_category_infrequent_sklearn"
+  ],
+  "results": [
+    {
+      "model": "Lojistik Regresyon",
+      "surum": "tüm sütunlar",
+      "pr_auc": 0.42349291436904923,
+      "roc_auc": 0.7542731688232529,
+      "f1": 0.4472753007784855,
+      "precision": 0.39524702939337086,
+      "recall": 0.515077424612877,
+      "confusion_matrix": [
+        [
+          14777,
+          1934
+        ],
+        [
+          1190,
+          1264
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.425821095929032,
+      "cv_std": 0.00837453167261153,
+      "esik": 0.5460001114288496,
+      "ayar": "{'C': 0.01}"
+    },
+    {
+      "model": "Lojistik Regresyon",
+      "surum": "RFE k=75",
+      "pr_auc": 0.42283779337847216,
+      "roc_auc": 0.7533173982146365,
+      "f1": 0.4450774434751647,
+      "precision": 0.39519443566234586,
+      "recall": 0.5093724531377343,
+      "confusion_matrix": [
+        [
+          14798,
+          1913
+        ],
+        [
+          1204,
+          1250
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.4248323335855487,
+      "cv_std": 0.00894947894688783,
+      "esik": 0.5445058867548844,
+      "ayar": "{'C': 0.01}"
+    },
+    {
+      "model": "Naive Bayes",
+      "surum": "tüm sütunlar",
+      "pr_auc": 0.3609789780071009,
+      "roc_auc": 0.7373236457526645,
+      "f1": 0.42741116751269037,
+      "precision": 0.3654513888888889,
+      "recall": 0.5146699266503667,
+      "confusion_matrix": [
+        [
+          14518,
+          2193
+        ],
+        [
+          1191,
+          1263
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.3638378920081424,
+      "cv_std": 0.008520322410477921,
+      "esik": 0.11141101795438248,
+      "ayar": "{'var_smoothing': 0.01}"
+    },
+    {
+      "model": "Naive Bayes",
+      "surum": "RFE k=75",
+      "pr_auc": 0.36971746366400565,
+      "roc_auc": 0.735550660182789,
+      "f1": 0.42564015601153127,
+      "precision": 0.36450769677606737,
+      "recall": 0.5114099429502853,
+      "confusion_matrix": [
+        [
+          14523,
+          2188
+        ],
+        [
+          1199,
+          1255
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.36894656538021814,
+      "cv_std": 0.01002630869716664,
+      "esik": 0.0616649807328444,
+      "ayar": "{'var_smoothing': 0.01}"
+    },
+    {
+      "model": "HistGradientBoosting",
+      "surum": "tüm sütunlar",
+      "pr_auc": 0.48237183541946976,
+      "roc_auc": 0.762486407183786,
+      "f1": 0.46580957704490406,
+      "precision": 0.4291108822519739,
+      "recall": 0.5093724531377343,
+      "confusion_matrix": [
+        [
+          15048,
+          1663
+        ],
+        [
+          1204,
+          1250
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.47795285623550826,
+      "cv_std": 0.0066891732624030755,
+      "esik": 0.5800213968004088,
+      "ayar": "{'learning_rate': 0.1, 'max_leaf_nodes': 15}"
+    },
+    {
+      "model": "HistGradientBoosting",
+      "surum": "RFE k=75",
+      "pr_auc": 0.48682976379039067,
+      "roc_auc": 0.7632012050878649,
+      "f1": 0.4665170220725776,
+      "precision": 0.4311894882434302,
+      "recall": 0.5081499592502038,
+      "confusion_matrix": [
+        [
+          15066,
+          1645
+        ],
+        [
+          1207,
+          1247
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.4768862558001693,
+      "cv_std": 0.008208237832323632,
+      "esik": 0.5793835022000904,
+      "ayar": "{'learning_rate': 0.1, 'max_leaf_nodes': 15}"
+    },
+    {
+      "model": "Extra Trees",
+      "surum": "tüm sütunlar",
+      "pr_auc": 0.4751347002967654,
+      "roc_auc": 0.7611352091943986,
+      "f1": 0.4587324981577008,
+      "precision": 0.41862811028917285,
+      "recall": 0.5073349633251834,
+      "confusion_matrix": [
+        [
+          14982,
+          1729
+        ],
+        [
+          1209,
+          1245
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.46924679065439523,
+      "cv_std": 0.010015255114388461,
+      "esik": 0.5193762197899806,
+      "ayar": "{'max_features': 0.3, 'min_samples_leaf': 20}"
+    },
+    {
+      "model": "Extra Trees",
+      "surum": "RFE k=75",
+      "pr_auc": 0.47386332521180746,
+      "roc_auc": 0.7616493915914718,
+      "f1": 0.45634847080630214,
+      "precision": 0.41856511390683443,
+      "recall": 0.5016299918500408,
+      "confusion_matrix": [
+        [
+          15001,
+          1710
+        ],
+        [
+          1223,
+          1231
+        ]
+      ],
+      "basari_pr_auc_2x": true,
+      "basari_recall_050": true,
+      "cv_pr_auc": 0.4662853801311725,
+      "cv_std": 0.00956146403536161,
+      "esik": 0.5355127458000629,
+      "ayar": "{'max_features': 0.3, 'min_samples_leaf': 20}"
+    }
+  ]
+}
