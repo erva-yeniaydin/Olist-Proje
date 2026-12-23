@@ -4,42 +4,53 @@
 
 ## 1. Araştırma sorusu ve bireysel katkı
 
-Teslim edilmiş bir siparişin 1 veya 2 yıldız alma riski, müşterinin puanı bilinmeden ne ölçüde ayırt edilebilir? Bu bölümde Elif Bozdemir’in ana modeli Random Forest, dört karşılaştırma modeli ve iki öznitelik yapılandırmasıyla incelenmiştir. İki karar ayrı ele alınmıştır. İlk karar, riskli siparişleri hangi modelin daha iyi sıraladığıdır. İkinci karar, hangi olasılık düzeyinde bir siparişin düşük puanlı olarak işaretleneceğidir.
+Teslimat tamamlandığında bilinen özelliklerle bir siparişin 1 veya 2 yıldız alma riski ne ölçüde tahmin edilebilir? Bu çalışmada beş modelin düşük puanlı siparişleri ayırt etme başarısı karşılaştırıldı. Ana model Random Forest için ayrıca karar eşiğinin yanlış alarm ve kaçırılan sipariş sayılarına etkisi incelendi.
 
-Elif Bozdemir, ortak temizlenmiş veri üzerinde ön işleme hattının doğrulanmasını, gömülü öznitelik seçimini, model aramalarını, kat dışı olasılık üretimini, eşik karşılaştırmasını ve bağımsız test analizini yürütmüştür. Ekipte Erva Yeniaydın’ın lojistik regresyon tabanlı RFE yaklaşımı sarmalayıcı, Sudenaz Ebrar Çoban’ın ANOVA F testi ve SelectKBest yaklaşımı filtre, Elif’in Random Forest temelli yaklaşımı gömülü seçim sınıfındadır.
+Elif Bozdemir, ön işleme adımlarını denetledi, Random Forest ile gömülü öznitelik seçimi uyguladı ve modelleri karşılaştırdı. Kat dışı tahminlerle karar eşiklerini belirledi ve bağımsız test sonuçlarını inceledi. Ekipte Erva Yeniaydın sarmalayıcı yöntem olarak lojistik regresyona dayalı RFE’yi, Sudenaz Ebrar Çoban filtre yöntemi olarak ANOVA F testiyle SelectKBest’i kullandı.
 
-## 2. Veri, hedef ve değerlendirme düzeni
+## 2. Veri seti ve değerlendirme ölçütleri
 
-Olist’in Brezilya e-ticaret veri kümesinden [1] ekip tarafından hazırlanan sipariş düzeyindeki ortak dosya kullanılmıştır. Dosyada 95.824 satır ve 29 sütun vardır. Hedef `low_review`, 1–2 yıldız için 1, 3–5 yıldız için 0 değerini alır. Düşük puan bir memnuniyetsizlik göstergesi olarak kullanılmıştır. Puan ve sipariş zaman damgası model girdilerinden çıkarılmış, 27 ham öznitelik korunmuştur. 12.272 siparişin düşük puanlı olması (%12,81), yalnız doğruluk üzerinden model seçimini yanıltıcı hâle getirmektedir.
+Ekip, Olist’in Brezilya e-ticaret verilerinden [1] her satırı bir siparişi temsil eden 95.824 satır ve 29 sütunluk bir tablo oluşturdu. Memnuniyetsizlik göstergesi olarak düşük müşteri puanı kullanıldı. Hedef değişken `low_review`, 1–2 yıldız için 1, 3–5 yıldız için 0 değerini alır. Hedef ve sipariş zaman damgası dışarıda bırakılınca 27 ham öznitelik kaldı. Siparişlerin 12.272’si (%12,81) düşük puanlıydı.
 
-Satır sırası korunarak 42 tohumu ile sınıf oranlarını koruyan %80/%20 bölme uygulanmıştır. Eğitimde 76.659 siparişin 9.818’i, testte 19.165 siparişin 2.454’ü pozitiftir. Eğitim kümesindeki beş tabakalı kat bütün adaylarda ortaktır. Ön işleme ve öznitelik seçimi scikit-learn işlem hattında [2] her katın yalnızca öğrenme bölümüne uyarlanmıştır.
+Özgün satır sırası esas alınarak `random_state=42` ile tabakalı %80/%20 bölme yapıldı. Eğitim kümesindeki 76.659 siparişin 9.818’i, test kümesindeki 19.165 siparişin 2.454’ü düşük puanlıydı. Tüm adaylar aynı beş çapraz doğrulama (CV) katında karşılaştırıldı. Her katta scikit-learn işlem hattı [2], ön işleme ve öznitelik seçimi için yalnızca o katın eğitim bölümünü kullandı.
 
-- Yedi çarpık sayısal değişkende eksikler medyanla doldurulmuş, işareti koruyan logaritmik dönüşüm uygulanmış ve değerler standartlaştırılmıştır. Kalan 11 sayısal değişkende medyan ve standartlaştırma kullanılmıştır.
-- Altı kategorik değişkende takvim alanları metne çevrilmiş, eksikler `bilinmiyor` ile doldurulmuştur. One-hot kodlamada sıklığı 100’ün altında kalan düzeyler birleştirilmiş, yeni düzeyler varsa seyrek kategorisine yönlendirilmiştir. Üç ikili değişken doğrudan aktarılmıştır.
-- Tam eğitimde 114 kategorik gösterge dâhil 135 sütun oluşmuştur. Katlarda sayının 129–131 arasında değişmesi, kodlayıcının her öğrenme bölümünde ayrı kurulmasından kaynaklanmaktadır.
+Sayısal değişkenlerde eksik değerler medyanla dolduruldu. Dağılımı çarpık olan yedi değişkene işareti koruyan logaritmik dönüşüm uygulandı. Bu değişkenler ve kalan 11 sayısal değişken standartlaştırıldı.
 
-Dengesiz bir sınıflandırma probleminde düşük puanlı siparişleri ne ölçüde yakaladığımız ve kaç yanlış alarm verdiğimiz birlikte önemlidir [3]. Projede PR-AUC adıyla raporlanan birincil ölçüt Average Precision’dır (AP). Hesapta her kesinlik değeri duyarlılıktaki artışla ağırlıklandırılmıştır [4]. ROC-AUC, F1, duyarlılık (recall) ve kesinlik (precision) tamamlayıcı ölçütlerdir. Doğruluk (accuracy) bağımsız testte ayrıca verilmiştir.
+Altı kategorik değişken arasındaki gün ve ay bilgileri metne çevrildi. Eksik değerler `bilinmiyor` ile dolduruldu. One-hot kodlamada 100’den az gözlenen kategoriler birleştirildi. Yeni kategoriler, seyrek kategoriler için bir grup oluşmuşsa bu gruba atandı. Üç ikili değişken doğrudan aktarıldı.
 
-## 3. Gömülü seçim ve model aramaları
+Tam eğitim kümesinde 114 kategorik göstergeyle birlikte 135 sütun oluştu. Kategori sıklıkları her katta ayrı hesaplandığı için sütun sayısı katlar arasında 129–131 aralığında değişti.
 
-Kodlamanın ardından sınıf ağırlıkları dengelenmiş 100 ağaçlı bir Random Forest [5] kullanılmıştır. `SelectFromModel`, Gini safsızlığındaki azalmaya dayalı önem değeri, ilgili kattaki ortalama öneme eşit veya daha büyük olan sütunları seçmiştir [6]. Seçici sınıflandırıcıdan önce çalışır. Aynı eğitim bölümünde öğrenilen seçim dört model arasında önbellekle paylaşılmıştır. Doğrulama satırları seçiciyi eğitmemiştir.
+Düşük puanlı siparişler azınlıkta olduğu için duyarlılık ve kesinlik birlikte değerlendirildi [3]. Duyarlılık (recall), düşük puanlı siparişlerin ne kadarının bulunduğunu, kesinlik (precision) ise düşük puan tahminlerinin ne kadarının doğru olduğunu gösterir.
 
-Katlarda sırasıyla 16, 16, 16, 17 ve 17 sütun seçilmiştir. Beş katın ortak 16 sütununa yalnız son iki katta `n_products` eklenmiştir. On kat çifti için kesişim büyüklüğünün birleşim büyüklüğüne oranı olan Jaccard benzerliği ortalama 0,96471’dir. Tam eğitimde 135 sütunun 16’sı tutulmuş ve boyut %88,15 azalmıştır. Yüksek kararlılığın tahmin başarısına etkisi ayrıca ölçülmüştür.
+Ana ölçüt, projede PR-AUC adıyla raporlanan Average Precision’dır (AP). AP hesaplanırken kesinlik değerleri duyarlılıktaki artışla ağırlıklandırılır [4]. ROC-AUC sınıfları ayırt etme gücünü, F1 kesinlik ve duyarlılığın harmonik ortalamasını gösterir. Testte ayrıca doğruluk (accuracy) hesaplandı.
+
+## 3. Öznitelik seçimi ve modeller
+
+### 3.1. Random Forest ile gömülü seçim
+
+Ön işleme ile sınıflandırma arasında 100 ağaçlı, dengeli sınıf ağırlıklarına sahip bir Random Forest [5] kullanıldı. `SelectFromModel`, Gini safsızlığındaki azalmaya göre önemi kat ortalamasına eşit veya daha yüksek olan sütunları seçti [6]. Her katta bu seçim önbelleğe kaydedilerek dört modelde de kullanıldı.
+
+Beş katta sırasıyla 16, 16, 16, 17 ve 17 sütun seçildi. Ortak 16 sütuna yalnızca son iki katta `n_products` eklendi. Seçimin kararlılığını ölçmek için her kat çiftinde ortak seçilen sütunların sayısı, iki katın en az birinde seçilen sütun sayısına bölündü. Bu şekilde hesaplanan Jaccard benzerliğinin on kat çiftindeki ortalaması 0,96471 oldu. Tam eğitim kümesinde 135 sütunun 16’sı seçildi. Böylece sütun sayısı %88,15 azaldı.
 
 [Kat bazında seçilme sıklığı](secim_sikligi.csv) · [İkili benzerlikler](secim_kararliligi.csv)
 
 ![Katlara göre öznitelik seçimi ve Jaccard benzerliği](figures/12_secim_kararliligi.png)
 
-### 3.1. Referans, temel modeller ve topluluk modelleri
+### 3.2. Sınıflandırıcılar ve hiperparametre seçimi
 
-- **DummyClassifier** eğitimdeki sınıf oranlarını kullanır. `prior` stratejisi sipariş bilgisinin sağladığı ek katkıyı ölçmek için referanstır.
-- **Lojistik regresyon** doğrusal karar sınırını temsil eder. Dengeli sınıf ağırlıkları ve en fazla 3.000 iterasyonla C için 0,001, 0,01, 0,1, 1 ve 10 değerleri taranmıştır.
-- **Karar ağacı** eşiklere dayalı etkileşimleri tek bir ağaçta temsil eder. Gini ve entropi ölçütleri, 6 ve 12 derinlikleri, 20 ve 60 minimum bölünme örneği ile 5 ve 10 minimum yaprak örneğinin 16 birleşimi denenmiştir.
-- **Random Forest** yerine koyarak örneklenen siparişlerde ve rastgele sütun alt kümelerinde eğitilen ağaçların olasılıklarını ortalar [5]. **Extra Trees** rastgele bölünme eşikleri kullanır [7]. Bu çalışmada Extra Trees her ağaca öğrenme bölümünün tamamını vermiştir. İki yöntem arasındaki fark yalnız eşik rastgeleliğine bağlanamaz.
+Referans model **DummyClassifier**, `prior` stratejisiyle her siparişe eğitimdeki düşük puan oranını olasılık olarak atar. Diğer dört modelin bu referansa göre sağladığı kazanım, sipariş bilgilerinin tahmine katkısını gösterir.
 
-Öğrenen dört modelde sınıf ağırlıkları dengelenmiştir. Temel modellerde tam ızgara taraması, iki toplulukta ise 32 birleşimden aynı tohumla altı aday seçen rastgele arama kullanılmıştır. Topluluklar için 100 veya 200 ağaç, 10 veya 18 derinlik, 10 veya 30 bölünme alt sınırı, 2 veya 5 yaprak alt sınırı, karekök veya %30 öznitelik oranı taranmıştır. En yüksek ortalama AP’ye sahip aday seçilmiştir.
+**Lojistik regresyon** doğrusal bir karar sınırı kullanır. En fazla 3.000 iterasyona izin verildi. Düzenlileştirme gücünü belirleyen C için 0,001, 0,01, 0,1, 1 ve 10 değerleri denendi.
 
-## 4. Eğitim sonuçları ve öznitelik seçiminin etkisi
+**Karar ağacı** siparişleri öznitelik değerlerine göre gruplara ayırır. Bölünme ölçütü olarak Gini safsızlığı ve entropi, en büyük derinlik için 6 ve 12 denendi. Bir düğümün bölünmesi için en az 20 veya 60, bir yaprakta ise en az 5 veya 10 sipariş koşulu arandı. Toplam 16 birleşim değerlendirildi.
+
+**Random Forest**, yerine koyarak örneklediği siparişlerden ağaçlar oluşturur ve her düğümde rastgele seçilen öznitelikleri değerlendirir [5]. **Extra Trees** ise aday bölünme eşiklerini rastgele üretir [7]. Bu çalışmada Extra Trees’in her ağacı ilgili katın eğitim bölümünün tamamını kullandı. Her iki model de ağaçların tahmin ettiği olasılıkların ortalamasını alır.
+
+Dummy dışındaki modellerde sınıf ağırlıkları dengelendi. Lojistik regresyon ve karar ağacı için tüm adaylar tarandı. Her topluluk modelinde 32 birleşimden aynı rastgelelik tohumuyla altı aday seçildi. En yüksek ortalama AP’ye sahip aday kullanıldı.
+
+Topluluk modellerinde ağaç sayısı 100 veya 200, azami derinlik 10 veya 18 olarak belirlendi. Düğüm bölmek için en az 10 veya 30, yaprak başına en az 2 veya 5 örnek koşulu denendi. Her düğümde incelenen öznitelik sayısı, toplam sütun sayısının karekökü veya yaklaşık %30’u kadardı.
+
+## 4. Çapraz doğrulama sonuçları
 
 **Tablo 1. Dokuz deneyin beş katlı çapraz doğrulama sonuçları**
 
@@ -55,9 +66,9 @@ Katlarda sırasıyla 16, 16, 16, 17 ve 17 sütun seçilmiştir. Beş katın orta
 | Lojistik regresyon · seçimli | 16 | 0,4093 ± 0,0084 | 0,7451 ± 0,0047 | 0,4275 ± 0,0036 | 0,5363 ± 0,0073 | 0,3556 ± 0,0074 | 43,43 |
 | Dummy | 135 | 0,1281 ± 0,0000 | 0,5000 ± 0,0000 | 0,0000 ± 0,0000 | 0,0000 ± 0,0000 | 0,0000 ± 0,0000 | 7,46 |
 
-Değerler kat ortalaması ± standart sapmadır. Eşiğe bağlı ölçütler varsayılan karar kuralını kullanır. Bütün sütunları kullanan Random Forest 0,47599 AP ile birinci, Extra Trees 0,46979 ile ikinci olmuştur. Hiperparametre seçimi de bu katlarda yapıldığından CV sonuçları iyimser olabilir. Süre, aday araması ve tam eğitimde yeniden uyarlamayı kapsar. Dummy sütunları karar verirken kullanmaz. [Tam tablo ve hiperparametreler](cv_deneyler.csv)
+Tablo, kat ortalamalarını ve standart sapmaları (ss) gösterir. F1, duyarlılık ve kesinlik varsayılan karara aittir. Tüm özniteliklerle en yüksek ortalama AP’yi Random Forest (0,47599) elde etti. Onu Extra Trees (0,46979) izledi. Aynı katlarda hiperparametre seçilmesi puanları iyimser gösterebilir. Süreler aramayı ve yeniden eğitimi içerir. Dummy sütun değerlerini kullanmaz. [Tam tablo ve hiperparametreler](cv_deneyler.csv)
 
-**Tablo 2. Seçimli yapılandırmanın etkisi**
+**Tablo 2. Öznitelik seçiminin doğrulama başarısına ve eğitim süresine etkisi**
 
 | Model | AP değişimi | Eğitim − CV AP, tümü | Eğitim − CV AP, seçimli | Süre değişimi (sn) |
 | --- | --- | --- | --- | --- |
@@ -66,9 +77,11 @@ Değerler kat ortalaması ± standart sapmadır. Eşiğe bağlı ölçütler var
 | Random Forest | -0,01343 | 0,11783 | 0,10892 | -43,18 |
 | Extra Trees | -0,01005 | 0,24508 | 0,20720 | -330,84 |
 
-Değişimler seçimli sonuçtan tüm sütunlu sonuç çıkarılarak bulunmuştur. Seçim, dört ailede de beş katın tamamında AP’yi düşürmüştür. Random Forest’ta AP 0,46256’ya gerilerken recall %51,35’ten %52,40’a çıkmıştır. Extra Trees’te süre yaklaşık 331 saniye kısalmış, karar ağacında 81 saniye uzamıştır. Ortak seçim hazırlığı ayrıca 83,21 saniye sürmüştür. Önbelleğin ve farklı optimum parametrelerin etkisi nedeniyle süre farkları yalnız boyut değişimine bağlanamaz. [Eşleştirilmiş farklar](cv_secim_farki.csv)
+Değişimler, seçilmiş özniteliklerle elde edilen değerden tüm özniteliklerle elde edilen değer çıkarılarak hesaplandı. Dört modelin her birinde beş katın tamamında AP düştü. Random Forest’ta AP 0,46256’ya gerilerken duyarlılık %51,35’ten %52,40’a çıktı.
 
-Eğitim ve doğrulama AP’si arasındaki fark, Random Forest ve Extra Trees’te seçimle küçülmüştür. En büyük fark yine Extra Trees’te gözlenmiştir. Seçimli sürümdeki 0,20720 fark aşırı öğrenme riskine işaret etmektedir. Lojistik regresyonda fark sıfıra yakındır. Seçimin tutarlı olması bütün yararlı bilgiyi koruduğu anlamına gelmemektedir.
+Extra Trees’in arama süresi yaklaşık 331 saniye kısaldı, karar ağacınınki 81 saniye uzadı. Ortak seçim hazırlığı ayrıca 83,21 saniye sürdü. Önbellek kullanımı ve seçilen hiperparametrelerin farklı olması da süreleri etkileyebilir. [Eşleştirilmiş farklar](cv_secim_farki.csv)
+
+Öznitelik seçiminden sonra iki topluluk modelinde eğitim ve doğrulama AP’si arasındaki fark küçüldü. Bununla birlikte Extra Trees’te farkın 0,20720 düzeyinde kalması aşırı öğrenme riskine işaret ediyor. Lojistik regresyonda fark sıfıra yakındı. Seçimin katlar arasında tutarlı olması, tahmine katkı sağlayan tüm bilginin korunduğunu göstermedi.
 
 [CV ortalamaları](figures/02_cv_ortalama_std.png) · [Eğitim ve doğrulama](figures/08_cv_egitim.png) · [Süreler](figures/09_sureler.png)
 
@@ -76,11 +89,13 @@ Eğitim ve doğrulama AP’si arasındaki fark, Random Forest ve Extra Trees’t
 
 ## 5. İç içe çapraz doğrulama ve karar eşikleri
 
-Genel CV birincisi ile ana model aynı hat olduğundan kat dışı (OOF) olasılıklar tüm öznitelikli Random Forest için üretilmiştir. Dış doğrulama etiketlerinin hiperparametre seçimini etkilemesini önlemek amacıyla [8] beş dış katın her birinde beş iç kat ve altı adayla arama yapılmıştır. Her dış öğrenme bölümündeki en iyi aday yeniden eğitilerek o bölümün dışında kalan siparişleri puanlamıştır. 150 aday eğitimi ve beş yeniden eğitim yaklaşık 30 dakika 10 saniye sürmüştür. 76.659 eğitim siparişinin her biri için tam bir OOF olasılığı vardır. Birleştirilmiş OOF AP 0,47141 ve ROC-AUC 0,76028’dir.
+Tüm öznitelikleri kullanan Random Forest için kat dışı (OOF) olasılıklar iç içe çapraz doğrulamayla üretildi. Her dış katta altı aday yalnızca o katın eğitim bölümünde, beş iç kat kullanılarak karşılaştırıldı [8]. Seçilen model dış katın eğitim bölümünde yeniden eğitildi ve dışarıda bırakılan siparişleri puanladı. Böylece 76.659 eğitim siparişinin her biri için, o siparişi eğitimde görmemiş bir modelden tek bir olasılık elde edildi.
 
-76.653 farklı olasılık taranmıştır. Eşit F1 veya eşit koşullu precision durumunda daha yüksek recall, o da eşitse daha düşük eşik tercih edilmiştir. Eşikler OOF olasılıklarında seçilmiştir. Aile ve öznitelik tercihi daha önce aynı eğitim kümesinde yapıldığından tüm seçim sürecinin bağımsız ölçümü için ayrılan test kümesi korunmuştur.
+Beş dış katta toplam 150 aday eğitimi ve beş yeniden eğitim yaklaşık 30 dakika 10 saniye sürdü. Birleştirilmiş OOF olasılıklarında AP 0,47141, ROC-AUC 0,76028 oldu.
 
-**Tablo 3. Eğitim OOF kararları**
+Karar eşiği için 76.653 farklı olasılık incelendi. Ana kural, F1’i en yüksek yapan eşiği seçti. Alternatif kural ise duyarlılık en az 0,50 iken kesinliği en yüksek yapan eşiği seçti. İlgili ölçütte eşitlik olduğunda önce yüksek duyarlılık, eşitlik sürerse düşük eşik tercih edildi. Model ailesi ve öznitelik grubu daha önce aynı eğitim verisinde seçildiğinden, tüm seçim sürecinin başarısı bağımsız test kümesinde değerlendirildi.
+
+**Tablo 3. Eğitim kümesindeki kat dışı tahminlerde üç karar kuralı**
 
 | Kural | Eşik | Precision | Recall | F1 | FP | FN |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -88,15 +103,15 @@ Genel CV birincisi ile ana model aynı hat olduğundan kat dışı (OOF) olasıl
 | Maksimum F1 | 0,605773499 | 0,51239 | 0,44011 | 0,47351 | 4112 | 5497 |
 | Recall koşullu | 0,509539221 | 0,42764 | 0,50020 | 0,46108 | 6573 | 4907 |
 
-Maksimum F1 ana kural olarak sabitlenmiştir. Recall en az 0,50 iken precision’ı en yüksek yapan alternatif de testten önce kaydedilmiştir. Ana kuralın eğitim OOF recall değeri %44,01 ile hedefin altındadır. Üç karar aynı sıralamayı kullandığı için AP ve ROC-AUC değişmez. [OOF sonuçları](oof_esikler.csv)
+Ana kuralın OOF duyarlılığı %44,01 ile hedefin altında kaldı. Alternatif, duyarlılık koşulunu karşılarken daha fazla yanlış pozitif (FP) ve daha az yanlış negatif (FN) üretti. Üç kural aynı olasılık sıralamasını kullandığı için AP ve ROC-AUC değişmedi. [OOF sonuçları](oof_esikler.csv)
 
 ## 6. Bağımsız test ve proje hedefleri
 
-Her ailede CV’nin seçtiği tüm sütunlu yapılandırma tam eğitim kümesine uyarlanmıştır. Random Forest için 200 ağaç, 10 azami derinlik, 10 minimum bölünme örneği, 2 minimum yaprak örneği ve %30 öznitelik oranı kullanılmıştır. Parametreler, sınıf ağırlıkları ve karar kuralları testten önce kaydedilmiştir. Modellerin her birinden tek bir olasılık dizisi elde edilmiştir. Random Forest’ın üç kararı bu ortak diziye uygulanmıştır.
+CV sonuçlarına göre her ailede tüm öznitelikleri kullanan model seçildi ve tam eğitim kümesinde yeniden eğitildi. Random Forest’ta ağaç sayısı 200, azami derinlik 10, düğüm bölmek için gereken en az örnek sayısı 10, yaprak başına en az örnek sayısı 2 ve öznitelik oranı %30’du. Ayarlar ve karar kuralları testten önce sabitlendi. Üç eşik aynı test olasılıklarına uygulandı.
 
-Testte pozitif sınıf oranı %12,805’tir. İlk hedef AP’nin bu oranın en az iki katı (0,25609) olmasıdır. İkinci hedef, duyarlılığın en az %50 ve kesinliğin temel oranın belirgin biçimde üzerinde olmasıdır. Kesinlik için ayrıca bir marj tanımlanmamıştır.
+Test siparişlerinin %12,805’i düşük puan aldı. İlk hedef, en az bu oranın iki katı kadar AP elde etmekti (0,25609). İkinci hedef, duyarlılık en az %50 iken kesinliğin düşük puan oranının belirgin biçimde üzerinde olmasıydı. Kesinlik için ayrıca sayısal bir fark tanımlanmadı.
 
-**Tablo 4. Beş modelin önceden belirlenen ana kararları**
+**Tablo 4. Beş modelin ana karar kuralına göre bağımsız test sonuçları**
 
 | Model | AP | ROC-AUC | F1 | Recall | Precision | Accuracy | AP − Dummy | Uyarlama (sn) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -106,13 +121,15 @@ Testte pozitif sınıf oranı %12,805’tir. İlk hedef AP’nin bu oranın en a
 | Random Forest | 0,48068 | 0,76116 | 0,47547 | 0,46210 | 0,48964 | 0,86945 | 0,35263 | 17,02 |
 | Extra Trees | 0,47147 | 0,75776 | 0,46324 | 0,47881 | 0,44864 | 0,85792 | 0,34343 | 39,24 |
 
-Random Forest için maksimum OOF F1, diğer dört model için varsayılan karar kullanılmıştır. Random Forest test AP’si Dummy’nin 3,75 katıdır. CV ortalamasından 0,00469 yüksek olması tek başına üstünlüğün istatistiksel kanıtı değildir. Öğrenen dört model AP hedefini, lojistik regresyon ve karar ağacı kendi ana kararlarında iki hedefi birlikte karşılamıştır. Dummy %87,20 doğruluğa karşın hiçbir pozitif siparişi bulamamıştır. [Beş ana karar](final_test.csv) · [Tüm kararlar ve CV](model_karsilastirma.csv)
+Random Forest için OOF verisinde F1’i en yüksek yapan eşik, diğer dört model için varsayılan karar kullanıldı. Random Forest’ın test AP’si Dummy’nin 3,75 katıydı. Test AP’sinin CV ortalamasını 0,00469 aşması, tek bir bölmede gözlenen bir farktır.
+
+Dummy dışındaki dört model AP hedefini geçti. Ana kararlarıyla lojistik regresyon ve karar ağacı her iki hedefe de ulaştı. Dummy ise %87,20 doğruluğa rağmen düşük puanlı siparişlerin hiçbirini bulamadı. [Beş ana karar](final_test.csv) · [Tüm kararlar ve CV](model_karsilastirma.csv)
 
 ![Bağımsız testte AP karşılaştırması](figures/01_test_ap.png)
 
 [ROC eğrileri](figures/03_test_roc.png) · [Precision-recall eğrileri](figures/04_test_pr.png) · [Sınıflandırma raporları](siniflandirma_raporu.csv)
 
-**Tablo 5. Random Forest için önceden sabitlenen test kararları**
+**Tablo 5. Random Forest için üç karar eşiğinin bağımsız test sonuçları**
 
 | Kural | Eşik | Precision | Recall | F1 | TN | FP | FN | TP | İki hedef |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,17 +137,17 @@ Random Forest için maksimum OOF F1, diğer dört model için varsayılan karar 
 | Maksimum F1 | 0,605773499 | 0,48964 | 0,46210 | 0,47547 | 15529 | 1182 | 1320 | 1134 | Hayır |
 | Recall koşullu | 0,509539221 | 0,41385 | 0,51874 | 0,46040 | 14908 | 1803 | 1181 | 1273 | Evet |
 
-**Ana maksimum F1 eşiğinde recall %46,21 ile %50 hedefine ulaşmamıştır. Önceden sabitlenen alternatif eşik %51,87 recall ve %41,38 precision ile iki proje hedefini de karşılamıştır.** Varsayılan karar da iki hedefi sağlamıştır. Ana kurala göre alternatif 139 ek düşük puanlı siparişi yakalamış, 621 ek yanlış alarm üretmiştir. Ana karar korunmuştur. Test üzerinde yeni eşik aranmamıştır. [Eşikler](rf_esikler.csv) · [Matris sayıları](karisiklik_matrisleri.csv)
+**F1’i en yüksek yapan ana eşik, testte %46,21 duyarlılıkla %50 hedefinin altında kaldı.** Önceden belirlenen alternatif eşik %51,87 duyarlılık ve %41,38 kesinlikle iki proje hedefini de karşıladı. Varsayılan karar da iki hedefi sağladı. Alternatif, ana eşiğe göre 139 ek düşük puanlı siparişi yakalarken 621 ek yanlış alarm üretti. Test sonuçlarına göre ana eşik değiştirilmedi. [Eşikler](rf_esikler.csv) · [Matris sayıları](karisiklik_matrisleri.csv)
 
-TN ve TP doğru negatif ve doğru pozitifleri, FP ve FN yanlış pozitif ve yanlış negatifleri gösterir. Varsayılan kararda olasılığın 0,50’yi aşması, OOF kararlarında kayıtlı tam eşiğe eşit veya daha yüksek olması pozitif sayılmak için yeterlidir. Gösterim için yuvarlanan değerler hesaplamalarda kullanılmamıştır.
+TN ve TP doğru negatif ve doğru pozitif tahminleri gösterir. Varsayılan kuralda düşük puan olasılığının 0,50’yi aşması gerekir. OOF ile belirlenen eşiklerde eşitlik de pozitif kabul edilir. Hesaplamalarda eşiklerin yuvarlanmamış değerleri kullanıldı.
 
 [Karışıklık matrisleri](figures/05_rf_matris.png)
 
 ![Random Forest için sabit kararların karşılaştırması](figures/06_rf_kararlar.png)
 
-## 7. Öznitelik önemleri ve hata profilleri
+## 7. Öznitelik önemleri ve hata analizi
 
-Random Forest’ın tam eğitim kümesinde safsızlık azalmasına dayalı önemleri her dönüştürülmüş sütunun özgün değişkenine eşlenmiştir. Kategori göstergelerinin payları aynı değişken altında toplanmıştır.
+Tam eğitim kümesinde kurulan Random Forest’ın her sütuna verdiği önem, Gini safsızlığındaki azalma üzerinden hesaplandı. Ham öznitelikleri karşılaştırmak için aynı değişkenden türetilen kategori göstergelerinin önemleri toplandı.
 
 **Tablo 6. En yüksek öneme sahip sekiz ham değişken**
 
@@ -145,11 +162,11 @@ Random Forest’ın tam eğitim kümesinde safsızlık azalmasına dayalı önem
 | n_products | %2,40 |
 | estimated_days | %2,21 |
 
-Gecikme süresi, teslimat süresi ve gecikme göstergesi birlikte toplam önemin %61,81’ini oluşturmuştur. Bu değişkenler birbirleriyle ilişkili olduğundan aynı bilgiyi farklı oranlarda paylaşabilir. Çok sayıda olası bölünmesi bulunan değişkenler avantajlı görünebilir [9]. Önem payı ilişkinin yönünü veya nedensel etkiyi göstermez. [Ham değişkenler](rf_onem_ham.csv) · [Kodlanmış sütunlar](rf_onem_kodlanmis.csv)
+Gecikme süresi, teslimat süresi ve gecikme göstergesinin toplam payı %61,81 oldu. Bu üç değişken ilişkili olduğundan aynı bilgiyi kısmen paylaşabilir. Ayrıca çok sayıda bölünme noktası sunan değişkenlerin önemi yüksek görünebilir [9]. Önem sıralaması ilişkinin yönünü veya nedensel etkiyi göstermez. [Ham değişkenler](rf_onem_ham.csv) · [Kodlanmış sütunlar](rf_onem_kodlanmis.csv)
 
 [Kodlanmış sütunların grafiği](figures/10_rf_kodlanmis.png) · [Ham önem grafiği](figures/11_rf_ham.png)
 
-**Tablo 7. Ana kararda hata grupları ve aynı gerçek sınıftaki doğru tahminler**
+**Tablo 7. Ana eşikte doğru ve yanlış tahmin edilen siparişlerin özellikleri**
 
 | Grup | Sipariş | Geciken | Çok satıcılı | Medyan teslimat (gün) | Medyan kargo (BRL) |
 | --- | --- | --- | --- | --- | --- |
@@ -158,13 +175,15 @@ Gecikme süresi, teslimat süresi ve gecikme göstergesi birlikte toplam önemin
 | FN | 1320 | %4,85 | %0,15 | 11,03 | 17,15 |
 | TP | 1134 | %69,40 | %9,79 | 28,99 | 23,20 |
 
-3–5 yıldızlı siparişlerde yanlış alarmların %32,15’i gecikmişken doğru negatiflerde bu oran %2,15’tir. 1–2 yıldızlı siparişlerde modelin kaçırdığı grubun medyan teslimat süresi 11,03 gün, doğru yakaladığı grubunki 28,99 gündür. Kaçırılan siparişlerin %95,15’i zamanında teslim edilmiştir. Bu karşılaştırma teslimat göstergelerinin açıklayamadığı düşük puanlara işaret eder. Bulgular yalnız betimleyici amaçla kullanılmıştır. [Grup özetleri](rf_hata_profili.csv)
+3–5 yıldız alan siparişlerde gecikme oranı yanlış pozitiflerde %32,15, doğru negatiflerde %2,15’ti. 1–2 yıldız alan siparişlerde medyan teslimat süresi, modelin kaçırdığı grupta 11,03 gün, doğru belirlediği grupta 28,99 gündü. Kaçırılan siparişlerin %95,15’i zamanında teslim edilmişti. Bu bulgu, teslimat bilgileriyle açıklanması güç olan düşük puanlara dikkat çekiyor. Hata analizi yalnızca betimleme amacıyla kullanıldı. [Grup özetleri](rf_hata_profili.csv)
 
 ## 8. Sınırlılıklar ve sonuç
 
-Değerlendirme, teslim edilmiş ve puan verilmiş siparişlerle sınırlıdır. Puan vermeyen müşteriler farklı özellikler taşıyabilir. Teslimat ve gecikme değişkenleri sipariş anında bilinmez. Modelin kullanım anı teslimat sonrasıdır. Gerçek bir uygulamada değerlendirme zamanının özelliklerin erişilebilir olduğu zamandan sonra geldiği ayrıca denetlenmelidir. Rastgele ayrılmış tek test kümesi, gelecekteki dönemlere veya tamamen yeni satıcı gruplarına genellemeyi ölçmemektedir. Arama bütçesi de bütün olası model ayarlarını kapsamamaktadır.
+Çalışma teslim edilmiş ve puan verilmiş siparişlerle sınırlıdır. Puan vermeyen müşterilerin deneyimleri farklı olabilir. Teslimat ve gecikme bilgileri sipariş anında henüz bilinmediğinden tahmin ancak teslimattan sonra yapılabilir. Uygulamada bu bilgilerin müşteri puan vermeden önce erişilebilir olduğu doğrulanmalıdır.
 
-Bu deney düzeninde tüm öznitelikleri kullanan Random Forest, beş model içinde en yüksek test AP’sini elde etmiştir. Gömülü seçim boyutu belirgin biçimde azaltmış ancak hiçbir ailede ortalama CV AP’sini yükseltmemiştir. Ana eşik yanlış alarm sayısını düşürürken düşük puanların yarısından azını yakalamıştır. Önceden kaydedilen alternatif, duyarlılık hedefinin sağlanmasının ek yanlış alarm maliyetini görünür kılmıştır. Bu sonuçlar test sonrasında karar değiştirmek için kullanılmamıştır.
+Rastgele ayrılmış tek bir test kümesi, gelecek dönemlerde veya yeni satıcı gruplarında modelin nasıl çalışacağını göstermez. Arama bütçesi sınırlı olduğundan modeller yalnızca incelenen ayarlar kapsamında karşılaştırılabilir.
+
+En yüksek test AP’sini tüm öznitelikleri kullanan Random Forest elde etti. Gömülü seçim sütun sayısını azalttı, ancak dört modelde de ortalama CV AP’si düştü. F1’e göre seçilen ana eşik yanlış alarmları azaltırken düşük puanlı siparişlerin yarısından azını yakaladı. Duyarlılık hedefini karşılayan alternatif eşikte ise daha fazla siparişin incelenmesi gerekir. Uygulamada hangi kuralın uygun olduğu, bir siparişi gözden kaçırmanın ve yanlış alarm vermenin maliyetlerine bağlıdır.
 
 ## Kaynaklar
 
@@ -188,14 +207,15 @@ Bu deney düzeninde tüm öznitelikleri kullanan Random Forest, beş model için
 
 ## Ek. Çalışma ortamı ve yeniden üretim
 
-[Elif’in defteri](../../notebooks/08_elif_random_forest.ipynb) ve [teslim özeti](README.md) veriye erişmeden okunabilir. [Sonuç kaydı](sonuclar.json) tam model ayarlarını ve kimlikleri içerir.
+[Elif’in defteri](../../notebooks/08_elif_random_forest.ipynb) ve [sonuç özeti](README.md) veri dosyası olmadan okunabilir. [Deney kaydı](sonuclar.json) model ayarlarını ve çalışma kimliklerini içerir.
 
-- Deney kaydında Python 3.14.10, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0 ve joblib 1.6.0 yer almaktadır.
-- Teslim kontrolündeki sanal ortamda ayrıca SciPy 1.18.1, Matplotlib 3.11.2, threadpoolctl 3.8.0, IPython 9.19.1, ipykernel 7.4.0, nbformat 5.11.1 ve Jupyter 1.1.1 kullanılmıştır. Ortak bağımlılık listesi sürümleri sabitlemez.
+Deney kaydındaki sürümler Python 3.14.10, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0 ve joblib 1.6.0’dır.
+
+Sanal ortamda ayrıca SciPy 1.18.1, Matplotlib 3.11.2, threadpoolctl 3.8.0, IPython 9.19.1, ipykernel 7.4.0, nbformat 5.11.1 ve Jupyter 1.1.1 bulunur. Ortak bağımlılık listesinde sürümler sabitlenmediği için kurulum komutunda ayrıca belirtilmiştir.
 
 ### Temiz klonda kurulum
 
-Elif’in teslim dosyalarını içeren sürüm için Windows PowerShell örneği aşağıdadır. Python 3.14.10’un mevcut olduğu varsayılır. Kurulum komutları yalnızca yeni klon içindeki sanal ortama yöneliktir.
+Aşağıdaki Windows PowerShell komutları Python 3.14.10’un kurulu olduğunu varsayar. Paketler yeni proje kopyasının sanal ortamına yüklenir.
 
 ```powershell
 git clone https://github.com/erva-yeniaydin/Olist-Proje.git
@@ -205,14 +225,14 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m jupyter lab
 ```
 
-1. Ekip tarafından paylaşılmış aynı `data/processed/orders_clean.csv` dosyasını kullanın. Ham Olist tabloları doğrudan bu dosyanın yerini tutmaz. CSV’nin satır sırasını, kodlamasını ve satır sonlarını koruyun. Defter dosya özetini, şemayı ve sınıf sayılarını denetler.
-2. Proje kökünü veya `notebooks/` dizinini çalışma dizini yapın. `08_elif_random_forest.ipynb` defterinde `.venv` çekirdeğini seçin. Üç çalıştırma anahtarı kapalı, `SELECTION_CONFIRMED=True` iken hücreleri sırayla çalıştırın. Bölme arşivi yoksa oluşturulur. Ön işleme doğrulanır. Teslimdeki gömülü çıktılar referans olarak kalır.
-3. Hesapları bağımsız olarak yeniden üretmek isteyen kişi yalnızca ayrı bir temiz klonda `REPRODUCE_FROM_SCRATCH=True` değerini seçer. Özgün yerel kayıtları veya joblib önbelleğini kopyalamayın. Bölüm 12’de her geçişte yalnız bir anahtarı açıp kaydedin, çekirdeği yeniden başlatın ve hücreleri sırayla çalıştırın. Önce `RUN_CV` ile dokuz deneyi, ardından `RUN_OOF` ile iç içe CV ve eşik kaydını, son olarak `RUN_FINAL_TEST` ile tek final değerlendirmesini gerçekleştirin. Her geçişten sonra ilgili anahtarı kapatın.
-4. Ayrı çalışmanın sonuçları `data/processed/elif_runs/<kimlik>/` altındadır. Yeni özetler `reproduced/` dizinine yazılır. Önbellek `data/ef/` altında yereldir. Kaynak defterdeki statik tablolar ve teslim klasörü değişmez. Sonunda yeniden üretim ve çalıştırma anahtarlarını kapatın. Süreler, sayısal yuvarlama ve donanım farklılıkları birebir tekrarı etkileyebilir.
+1. Ekibin hazırladığı `data/processed/orders_clean.csv` dosyasını aynı konuma yerleştirin. Ham Olist tabloları bu aşamada doğrudan kullanılamaz. Satır sırasını, kodlamayı ve satır sonlarını koruyun. Defter dosya özetini, sütunları ve sınıf sayılarını denetler.
+2. Proje kökünden veya `notebooks/` dizininden `08_elif_random_forest.ipynb` dosyasını açın. `.venv` çekirdeğini seçin. Üç çalıştırma anahtarı kapalı ve `SELECTION_CONFIRMED=True` iken hücreleri sırayla çalıştırın. Bu aşamada varsa bölme arşivi okunur, yoksa oluşturulur ve ön işleme denetlenir.
+3. Deneyleri yeniden üretmek için yalnızca ayrı bir temiz klonda `REPRODUCE_FROM_SCRATCH=True` ayarını kullanın. Eski deney kayıtlarını veya joblib önbelleğini kopyalamayın. Bölüm 12’de her seferinde tek bir anahtarı açın, defteri kaydedin, çekirdeği yeniden başlatın ve hücreleri sırayla çalıştırın. Önce `RUN_CV` ile dokuz deneyi, sonra `RUN_OOF` ile iç içe çapraz doğrulamayı ve eşik seçimini, son olarak `RUN_FINAL_TEST` ile bağımsız test değerlendirmesini bir kez gerçekleştirin. Her aşamadan sonra ilgili anahtarı kapatın.
+4. Yeni kayıtlar `data/processed/elif_runs/<kimlik>/` altında, özetler bu dizindeki `reproduced/` klasöründe saklanır. Yerel önbellek `data/ef/` altındadır. Defterdeki özgün tablolar ve grafikler korunur. Sonunda yeniden üretim ve çalıştırma anahtarlarını kapatın. Donanım ve sayısal yuvarlama farklılıkları süreleri ve sonuçların son basamaklarını etkileyebilir.
 
-**Doğrulama kapsamı.** Teslim kontrolünde boş bir geçici proje dizininde aynı CSV ile bölme ve çalışma dizinlerinin kurulması sınandı. Geçişlerin bağlantısı gerçek eğitim ve OOF kayıtlarının geçici kopyalarıyla, model eğitimi ve tahmin çağrıları engellenerek kontrol edildi. Yeni bir ortamda tam eğitim ve test çalıştırılmadı.
+Yeni bir ortamda bölme ve kayıt adımları kontrol edildi. Eğitim ve test süreci bu ortamda baştan sona tekrarlanmadı.
 
-### Teslim kimlikleri
+### Veri, bölme ve çalışma kimlikleri
 
 - Veri SHA-256 `b778a4cef4b6ad04dbccca7c8ec0d81e4f4e5cc53ca4b94c57ffd4cb47654df7`
 - Sıralı bölme SHA-256 `d3f8b0ef91ba2bf86202f54245fc7a10bbf6a4c86dba8b4278fc952940cf4d55`
