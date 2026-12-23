@@ -1,0 +1,233 @@
+{
+  "ap_target": 0.25609183407252806,
+  "best_params": {
+    "decision_tree": {
+      "clf__criterion": "gini",
+      "clf__max_depth": 6,
+      "clf__min_samples_leaf": 5,
+      "clf__min_samples_split": 60
+    },
+    "dummy": {},
+    "extra_trees": {
+      "clf__max_depth": 18,
+      "clf__max_features": 0.3,
+      "clf__min_samples_leaf": 5,
+      "clf__min_samples_split": 10,
+      "clf__n_estimators": 200
+    },
+    "logreg": {
+      "clf__C": 0.01
+    },
+    "random_forest": {
+      "clf__max_depth": 10,
+      "clf__max_features": 0.3,
+      "clf__min_samples_leaf": 2,
+      "clf__min_samples_split": 10,
+      "clf__n_estimators": 200
+    }
+  },
+  "data_sha256": "b778a4cef4b6ad04dbccca7c8ec0d81e4f4e5cc53ca4b94c57ffd4cb47654df7",
+  "final_metrics": [
+    {
+      "decision_rule": "Varsayılan",
+      "goals_met": false,
+      "main_rule": true,
+      "model": "dummy",
+      "test_accuracy": 0.871954082963736,
+      "test_average_precision": 0.12804591703626403,
+      "test_f1": 0.0,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_roc_auc": 0.5,
+      "threshold": 0.5
+    },
+    {
+      "decision_rule": "Varsayılan",
+      "goals_met": true,
+      "main_rule": true,
+      "model": "logreg",
+      "test_accuracy": 0.8083485520480042,
+      "test_average_precision": 0.42349291436904923,
+      "test_f1": 0.4281488401058695,
+      "test_precision": 0.34643487024439407,
+      "test_recall": 0.5603096984515077,
+      "test_roc_auc": 0.7542731688232529,
+      "threshold": 0.5
+    },
+    {
+      "decision_rule": "Varsayılan",
+      "goals_met": true,
+      "main_rule": true,
+      "model": "decision_tree",
+      "test_accuracy": 0.8348552048004174,
+      "test_average_precision": 0.4497800713503008,
+      "test_f1": 0.4477403594486128,
+      "test_precision": 0.39151663106499845,
+      "test_recall": 0.5228198859005705,
+      "test_roc_auc": 0.7469005794220626,
+      "threshold": 0.5
+    },
+    {
+      "decision_rule": "Varsayılan",
+      "goals_met": true,
+      "main_rule": false,
+      "model": "random_forest",
+      "test_accuracy": 0.84002087138012,
+      "test_average_precision": 0.48067831163026287,
+      "test_f1": 0.456575682382134,
+      "test_precision": 0.40401505646173147,
+      "test_recall": 0.5248573757131214,
+      "test_roc_auc": 0.7611571557066517,
+      "threshold": 0.5
+    },
+    {
+      "decision_rule": "Maksimum F1",
+      "goals_met": false,
+      "main_rule": true,
+      "model": "random_forest",
+      "test_accuracy": 0.8694495173493347,
+      "test_average_precision": 0.48067831163026287,
+      "test_f1": 0.47547169811320755,
+      "test_precision": 0.4896373056994819,
+      "test_recall": 0.4621026894865526,
+      "test_roc_auc": 0.7611571557066517,
+      "threshold": 0.6057734990585143
+    },
+    {
+      "decision_rule": "Recall koşullu",
+      "goals_met": true,
+      "main_rule": false,
+      "model": "random_forest",
+      "test_accuracy": 0.8442995043047221,
+      "test_average_precision": 0.48067831163026287,
+      "test_f1": 0.4603978300180832,
+      "test_precision": 0.4138491547464239,
+      "test_recall": 0.5187449062754687,
+      "test_roc_auc": 0.7611571557066517,
+      "threshold": 0.5095392207955907
+    },
+    {
+      "decision_rule": "Varsayılan",
+      "goals_met": false,
+      "main_rule": true,
+      "model": "extra_trees",
+      "test_accuracy": 0.8579180798330289,
+      "test_average_precision": 0.47147426691016214,
+      "test_f1": 0.46323674354425387,
+      "test_precision": 0.44864452080946926,
+      "test_recall": 0.47881010594947027,
+      "test_roc_auc": 0.757758494434145,
+      "threshold": 0.5
+    }
+  ],
+  "finalists": {
+    "decision_tree": [
+      "decision_tree",
+      "all"
+    ],
+    "dummy": [
+      "dummy",
+      "all"
+    ],
+    "extra_trees": [
+      "extra_trees",
+      "all"
+    ],
+    "logreg": [
+      "logreg",
+      "all"
+    ],
+    "random_forest": [
+      "random_forest",
+      "all"
+    ]
+  },
+  "mean_jaccard": 0.9647058823529411,
+  "n_test": 19165,
+  "n_train": 76659,
+  "oof_protocol": {
+    "inner": 5,
+    "metric": "average_precision",
+    "n_iter": 6,
+    "n_jobs_forest": 4,
+    "n_jobs_search": 1,
+    "outer": 5,
+    "random_state": 42
+  },
+  "oof_ranking": {
+    "average_precision": 0.4714079366888719,
+    "roc_auc": 0.7602780183273581
+  },
+  "oof_seconds": 1809.7539787001442,
+  "plan_id": "e7ee233da727583d8cad74117fd643212365b1ffa178f4c3a531e7a3930d904a",
+  "positive_class": "low_review=1",
+  "precision_reference": "test_base_rate",
+  "primary_metric": "average_precision",
+  "primary_rule_rf": "Maksimum F1",
+  "project": "DataTrio · Olist",
+  "recall_target": 0.5,
+  "rules": {
+    "decision_tree": [
+      [
+        "Varsayılan",
+        ">",
+        0.5
+      ]
+    ],
+    "dummy": [
+      [
+        "Varsayılan",
+        ">",
+        0.5
+      ]
+    ],
+    "extra_trees": [
+      [
+        "Varsayılan",
+        ">",
+        0.5
+      ]
+    ],
+    "logreg": [
+      [
+        "Varsayılan",
+        ">",
+        0.5
+      ]
+    ],
+    "random_forest": [
+      [
+        "Varsayılan",
+        ">",
+        0.5
+      ],
+      [
+        "Maksimum F1",
+        ">=",
+        0.6057734990585143
+      ],
+      [
+        "Recall koşullu",
+        ">=",
+        0.5095392207955907
+      ]
+    ]
+  },
+  "run_id": "3234dd5fbfcdbb35873dbe793853585b94e1468293226c8d07ca445a69cae7e5",
+  "seed": 42,
+  "selection_setup_seconds": 83.20682339998893,
+  "split_sha256": "d3f8b0ef91ba2bf86202f54245fc7a10bbf6a4c86dba8b4278fc952940cf4d55",
+  "student": "Elif Bozdemir",
+  "test_base_rate": 0.12804591703626403,
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.10",
+    "sklearn": "1.10.0"
+  },
+  "winner_cv": [
+    "random_forest",
+    "all"
+  ]
+}
