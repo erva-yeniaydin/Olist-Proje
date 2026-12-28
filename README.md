@@ -18,11 +18,18 @@ Bu tahmin sayesinde platform, olumsuz yorum gelmeden önce riskli siparişlere m
 - 9 ilişkisel tablo: siparişler, sipariş kalemleri, ödemeler, yorumlar, müşteriler, satıcılar, ürünler, konum ve kategori çevirisi
 - Anonimleştirilmiş veri
 
-Veri, lisans koşulları gereği bu depoya yüklenmez. Kaggle'dan indirip `data/raw/` klasörüne koyun:
+Veri depoda hazırdır:
 
-```bash
-kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
+- `dataset.zip`: Kaggle'dan indirilen 9 özgün CSV, değiştirilmemiş hâliyle
+- `data/processed/orders_clean.csv`: 01 numaralı notebook'un ürettiği birleştirilmiş tablo (95.824 sipariş, 29 sütun)
+
+02 ve sonraki notebook'lar `orders_clean.csv` ile çalışır. 05'ten önce 04'ü çalıştırın; 05'in kullandığı `orders_features.csv` dosyasını 04 üretir. 01'i çalıştırmak için önce zip'i `data/raw/` klasörüne açın:
+
+```powershell
+Expand-Archive dataset.zip -DestinationPath data/raw
 ```
+
+**Lisans:** Veri seti Olist tarafından [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) lisansıyla yayımlanmıştır. Burada kaynak gösterilerek ve ticari olmayan akademik amaçla paylaşılmaktadır. Veriden türetilen `orders_clean.csv` de aynı lisansa tabidir.
 
 ## Yöntem
 
@@ -37,8 +44,9 @@ kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
 ## Depo yapısı
 
 ```
+├── dataset.zip         # Özgün Olist verisi (9 CSV)
 ├── data/
-│   ├── raw/            # Kaggle'dan indirilen CSV'ler (git'e eklenmez)
+│   ├── raw/            # dataset.zip'ten açılan CSV'ler (git'e eklenmez)
 │   └── processed/      # Birleştirilmiş ve temizlenmiş veri
 ├── notebooks/          # Keşifsel analiz ve model denemeleri
 ├── src/                # Veri hazırlama ve modelleme kodları

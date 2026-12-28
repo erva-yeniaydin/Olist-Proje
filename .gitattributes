@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Bayt bayt aynı kalmalı: 08 numaralı notebook dosyanın SHA-256 özetini denetler
+data/processed/orders_clean.csv -text

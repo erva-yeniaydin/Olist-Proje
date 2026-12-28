@@ -179,7 +179,9 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
-# Olist dataset (not committed; CC BY-NC-SA, large files)
-data/
-dataset.zip
+# Veri: dataset.zip ve orders_clean.csv depoda; açılmış ham CSV'ler ve yerel deney kayıtları değil
+data/*
+!data/processed/
+data/processed/*
+!data/processed/orders_clean.csv
 
