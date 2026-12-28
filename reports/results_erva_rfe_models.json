@@ -284,7 +284,7 @@
       "basari_recall_050": true,
       "cv_pr_auc": 0.4662853801311725,
       "cv_std": 0.00956146403536161,
-      "esik": 0.5355127458000629,
+      "esik": 0.5355127458000628,
       "ayar": "{'max_features': 0.3, 'min_samples_leaf': 20}"
     }
   ]
