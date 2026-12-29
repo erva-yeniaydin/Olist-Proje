@@ -1,0 +1,389 @@
+{
+  "student": "Sudenaz Ebrar Çoban",
+  "main": "31058ec948618607121b8ba742426d82628980d6",
+  "data": "data/processed/orders_clean.csv",
+  "data_sha256": "b778a4cef4b6ad04dbccca7c8ec0d81e4f4e5cc53ca4b94c57ffd4cb47654df7",
+  "split_sha256": "d3f8b0ef91ba2bf86202f54245fc7a10bbf6a4c86dba8b4278fc952940cf4d55",
+  "versions": {
+    "python": "3.12.10",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "seed": 42,
+  "stratified": true,
+  "train_size": 76659,
+  "test_size": 19165,
+  "fold_sha256": [
+    "1ee81bdc388a1f79d759189dda866a4adb74b03dcec4f25bf684b3362518555d",
+    "cc19ed8b47cf466b4cb9a3c2ae30d8a477a962afed80fb8396adcf140fbb2d78",
+    "c303ffe986eede922e92c15a486c137be8c38e6a97bf0983de839bcd06f492eb",
+    "c29f6d7253699c2ebbb78adf0e920aa38365df6e2ca55a63dd93dfc9ae3f6cc8",
+    "79fbfc8683ca54dd8d39561a4f48a78c2229a5cd99836adbd5d44d03d3e125b5"
+  ],
+  "search_seconds": 810.9938923000591,
+  "primary_metric": "average_precision",
+  "primary_id": "HGB-T",
+  "grid": {
+    "Dummy": [
+      {
+        "strategy": "prior"
+      }
+    ],
+    "DT": [
+      {
+        "max_depth": 8,
+        "min_samples_split": 400,
+        "min_samples_leaf": 30,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 6,
+        "min_samples_split": 400,
+        "min_samples_leaf": 80,
+        "class_weight": "balanced"
+      }
+    ],
+    "LR": [
+      {
+        "C": 0.01,
+        "solver": "lbfgs",
+        "max_iter": 1500,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 1500,
+        "class_weight": "balanced"
+      }
+    ],
+    "RF": [
+      {
+        "n_estimators": 60,
+        "max_depth": 12,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "n_jobs": 1
+      },
+      {
+        "n_estimators": 60,
+        "max_depth": 18,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "n_jobs": 1
+      }
+    ],
+    "HGB": [
+      {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 2.0,
+        "early_stopping": false
+      },
+      {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      }
+    ]
+  },
+  "k_candidates": [
+    10,
+    20,
+    30,
+    50,
+    75
+  ],
+  "threshold_rule": "OOF recall >= 0.50, max precision, max recall, max threshold",
+  "decisions": [
+    {
+      "id": "Dummy",
+      "model": "Dummy",
+      "variant": "Referans",
+      "k": 0,
+      "config": 1,
+      "params": {
+        "strategy": "prior"
+      },
+      "threshold": 0.5,
+      "cv_ap": 0.12807367650957038,
+      "oof": {
+        "ap": 0.12805819495820156,
+        "roc_auc": 0.4999329038634048,
+        "accuracy": 0.8719263230670893,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "oof_default": {
+        "ap": 0.12805819495820156,
+        "roc_auc": 0.4999329038634048,
+        "accuracy": 0.8719263230670893,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "id": "DT-T",
+      "model": "DT",
+      "variant": "Tümü",
+      "k": 0,
+      "config": 1,
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 8,
+        "min_samples_leaf": 30,
+        "min_samples_split": 400
+      },
+      "threshold": 0.5803523945884334,
+      "cv_ap": 0.4537140005365693,
+      "oof": {
+        "ap": 0.4596790517982176,
+        "roc_auc": 0.7444034783549065,
+        "accuracy": 0.8435539206094522,
+        "precision": 0.40933722384326804,
+        "recall": 0.5001018537380322,
+        "f1": 0.45019025351854397
+      },
+      "oof_default": {
+        "ap": 0.4596790517982176,
+        "roc_auc": 0.7444034783549065,
+        "accuracy": 0.8122725316009862,
+        "precision": 0.34916551223695497,
+        "recall": 0.5391118354043594,
+        "f1": 0.42382992352964727
+      }
+    },
+    {
+      "id": "DT-A",
+      "model": "DT",
+      "variant": "ANOVA",
+      "k": 50,
+      "config": 1,
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 8,
+        "min_samples_leaf": 30,
+        "min_samples_split": 400
+      },
+      "threshold": 0.5738382995185781,
+      "cv_ap": 0.45412133813332656,
+      "oof": {
+        "ap": 0.4604269197067382,
+        "roc_auc": 0.7449909533625995,
+        "accuracy": 0.844258338877366,
+        "precision": 0.4113220168910444,
+        "recall": 0.5010185373803219,
+        "f1": 0.4517610322817652
+      },
+      "oof_default": {
+        "ap": 0.4604269197067382,
+        "roc_auc": 0.7449909533625995,
+        "accuracy": 0.8124160242111168,
+        "precision": 0.34969688982604114,
+        "recall": 0.5405377877368099,
+        "f1": 0.4246619188605265
+      }
+    },
+    {
+      "id": "LR-T",
+      "model": "LR",
+      "variant": "Tümü",
+      "k": 0,
+      "config": 1,
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "max_iter": 1500,
+        "solver": "lbfgs"
+      },
+      "threshold": 0.5425121571897317,
+      "cv_ap": 0.4240060813215842,
+      "oof": {
+        "ap": 0.42306004135580805,
+        "roc_auc": 0.7521166479458619,
+        "accuracy": 0.8399535605734486,
+        "precision": 0.4001141087293178,
+        "recall": 0.5,
+        "f1": 0.4445148730022185
+      },
+      "oof_default": {
+        "ap": 0.42306004135580805,
+        "roc_auc": 0.7521166479458619,
+        "accuracy": 0.811163725068159,
+        "precision": 0.34727868852459015,
+        "recall": 0.5394173966184559,
+        "f1": 0.4225307164512526
+      }
+    },
+    {
+      "id": "LR-A",
+      "model": "LR",
+      "variant": "ANOVA",
+      "k": 30,
+      "config": 1,
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "max_iter": 1500,
+        "solver": "lbfgs"
+      },
+      "threshold": 0.5300482807861067,
+      "cv_ap": 0.4247977158343688,
+      "oof": {
+        "ap": 0.42383226117742046,
+        "roc_auc": 0.7475039860802706,
+        "accuracy": 0.8390926049126651,
+        "precision": 0.39797324685853264,
+        "recall": 0.5,
+        "f1": 0.4431905385275132
+      },
+      "oof_default": {
+        "ap": 0.42383226117742046,
+        "roc_auc": 0.7475039860802706,
+        "accuracy": 0.8203342073337768,
+        "precision": 0.36216630654492227,
+        "recall": 0.5292320228152373,
+        "f1": 0.43004345127250154
+      }
+    },
+    {
+      "id": "RF-T",
+      "model": "RF",
+      "variant": "Tümü",
+      "k": 0,
+      "config": 2,
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 18,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "n_estimators": 60,
+        "n_jobs": 1
+      },
+      "threshold": 0.49174283677763825,
+      "cv_ap": 0.4726157254958917,
+      "oof": {
+        "ap": 0.4720190339453694,
+        "roc_auc": 0.7621302596622848,
+        "accuracy": 0.8499719537171109,
+        "precision": 0.4268451708250022,
+        "recall": 0.5001018537380322,
+        "f1": 0.4605787721026218
+      },
+      "oof_default": {
+        "ap": 0.4720190339453694,
+        "roc_auc": 0.7621302596622848,
+        "accuracy": 0.853533179404897,
+        "precision": 0.43658931462493256,
+        "recall": 0.49439804440822976,
+        "f1": 0.46369889186090946
+      }
+    },
+    {
+      "id": "RF-A",
+      "model": "RF",
+      "variant": "ANOVA",
+      "k": 30,
+      "config": 1,
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "min_samples_leaf": 15,
+        "n_estimators": 60,
+        "n_jobs": 1
+      },
+      "threshold": 0.5339635481447521,
+      "cv_ap": 0.4732706966596251,
+      "oof": {
+        "ap": 0.4724965274445876,
+        "roc_auc": 0.7558635888479798,
+        "accuracy": 0.8510155363362423,
+        "precision": 0.4298222572454251,
+        "recall": 0.5,
+        "f1": 0.462262818400113
+      },
+      "oof_default": {
+        "ap": 0.4724965274445876,
+        "roc_auc": 0.7558635888479798,
+        "accuracy": 0.8384142762102297,
+        "precision": 0.39970328726477705,
+        "recall": 0.521389284986759,
+        "f1": 0.45250828729281767
+      }
+    },
+    {
+      "id": "HGB-T",
+      "model": "HGB",
+      "variant": "Tümü",
+      "k": 0,
+      "config": 2,
+      "params": {
+        "early_stopping": false,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.08,
+        "max_iter": 90,
+        "max_leaf_nodes": 31
+      },
+      "threshold": 0.17259921930377647,
+      "cv_ap": 0.4819851394501665,
+      "oof": {
+        "ap": 0.48156611566326035,
+        "roc_auc": 0.7643305372056066,
+        "accuracy": 0.8562073598664214,
+        "precision": 0.44534155855937585,
+        "recall": 0.5,
+        "f1": 0.47109063864497863
+      },
+      "oof_default": {
+        "ap": 0.48156611566326035,
+        "roc_auc": 0.7643305372056066,
+        "accuracy": 0.8971288433191145,
+        "precision": 0.7407776669990029,
+        "recall": 0.30270930943165614,
+        "f1": 0.42979031091829356
+      }
+    },
+    {
+      "id": "HGB-A",
+      "model": "HGB",
+      "variant": "ANOVA",
+      "k": 75,
+      "config": 1,
+      "params": {
+        "early_stopping": false,
+        "l2_regularization": 2.0,
+        "learning_rate": 0.08,
+        "max_iter": 90,
+        "max_leaf_nodes": 15
+      },
+      "threshold": 0.172477160182106,
+      "cv_ap": 0.4806033126538303,
+      "oof": {
+        "ap": 0.4797508601296803,
+        "roc_auc": 0.7630468648277786,
+        "accuracy": 0.8556594789913774,
+        "precision": 0.4436613355019427,
+        "recall": 0.5001018537380322,
+        "f1": 0.4701939190806799
+      },
+      "oof_default": {
+        "ap": 0.4797508601296803,
+        "roc_auc": 0.7630468648277786,
+        "accuracy": 0.8968157685333751,
+        "precision": 0.7421319796954314,
+        "recall": 0.29782033000611124,
+        "f1": 0.4250617822357901
+      }
+    }
+  ]
+}
